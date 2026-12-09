@@ -1,0 +1,33 @@
+name: Automate — Weekly Regression & Health Report
+
+on:
+  schedule:
+    # Runs every Monday at 09:00 UTC+7 (02:00 UTC)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+jobs:
+  health-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate automated health & regression report
+        run: npm run automate:report
+
+      - name: Upload health report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: slipsplit-health-report
+          path: docs/evidence/automation-report.md
+          retention-days: 30
