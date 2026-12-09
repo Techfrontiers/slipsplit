@@ -13,7 +13,7 @@
 | 1 | **Understand** | ✅ Done | `docs/spec.md` (problem analysis, Thai/EN slip edge cases, tax/rounding rules) | High (problem framing & edge-case discovery) |
 | 2 | **Plan / Design** | ✅ Done | `docs/spec.md`, `AGENTS.md`, `src/lib/types.ts` | High (architecture, integer-satang schema) |
 | 3 | **Setup / Scaffold** | ✅ Done | Next.js + TS + Tailwind + Vitest config + initial CI/evidence structure | Low (standard scaffolding) |
-| 4 | **Build / Implement** | ⏳ Next | `src/lib/splitter/`, `src/lib/parser/`, `src/lib/storage/`, UI views | Low (UI) / Medium (state) / High (algorithms) |
+| 4 | **Build / Implement** | 🔄 In Progress | `src/lib/splitter/engine.ts` (`719207e`), next: parser, storage, UI | Low (UI) / Medium (state) / High (algorithms) |
 | 5 | **Test** | ⬜ Pending | Vitest unit test suite (25+ cases) + Playwright E2E tests | Medium (edge-case test generation) |
 | 6 | **Debug & Fix** | ⬜ Pending | Real slip/OCR failure logs, root-cause fixes & regression tests | High (root-cause analysis) |
 | 7 | **Review & Refactor** | ⬜ Pending | Code review checklist, accessibility/mobile UX & pure-function cleanup | Medium (structured review & refactor) |
@@ -29,6 +29,7 @@
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | 2026-12-09 | 1–2. Understand & Plan | Defined problem scope, Thai/EN receipt edge cases, integer-satang data model, and `AGENTS.md` | **High** | Early schema and currency-math invariants prevent costly rewrites later | Reviewed spec & TS types | `932b81f` |
 | 2026-12-09 | 3. Setup / Scaffold | Scaffolded Next.js App Router, Tailwind CSS, Vitest config, and smoke test | **Low** | Standard framework boilerplate requires minimal reasoning | `lint`, `typecheck`, `test`, `build` | `211d1cf` |
+| 2026-12-09 | 4. Build (Core Engine) | Implemented integer-satang Bill Splitter (`allocateByWeights`, compounded SC+VAT, `simplifyDebts`, `formatChatSummary`) + 12 unit tests | **High** | Financial rounding invariants and multi-payer debt simplification require exact mathematical reasoning | `lint`, `typecheck`, `test` (13/13), `build` | `719207e` |
 
 ---
 
