@@ -2,7 +2,7 @@
 
 > Built for the **GeeksforGeeks × OpenAI — Build with Codex** 1-Month Build Challenge, spanning all 8 lifecycle stages from *Understand* to *Automate*.
 
-- **Live App URL:** https://techfrontiers.github.io/slipsplit/
+- **Live App URL:** https://slipsplit.rung81shop-854.workers.dev
 - **Public GitHub Repo:** https://github.com/Techfrontiers/slipsplit
 - **Codex Evidence Pack:** [`docs/evidence/EVIDENCE_PACK.md`](https://github.com/Techfrontiers/slipsplit/blob/main/docs/evidence/EVIDENCE_PACK.md)
 

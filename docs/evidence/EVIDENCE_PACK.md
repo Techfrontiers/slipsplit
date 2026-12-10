@@ -2,7 +2,7 @@
 **Challenge:** GeeksforGeeks × OpenAI — Build with Codex (1-Month Build Challenge)  
 **Workshop Date:** 2026-12-07 | **Target Submission:** 2027-01-05 | **Deadline:** 2027-01-07  
 **Repository:** https://github.com/Techfrontiers/slipsplit  
-**Live URL:** https://techfrontiers.github.io/slipsplit/  
+**Live URL:** https://slipsplit.rung81shop-854.workers.dev  
 
 ---
 
@@ -16,7 +16,7 @@
 | 4 | **Test** | ✅ Done | 31 Vitest unit, invariant stress & regression tests across 5 suites (`719207e`, `ed80fda`, `df53088`, `4307bdc`) | Medium (edge-case & invariant test generation) |
 | 5 | **Review** | ✅ Done | 4 real defects debugged & fixed (`stage-6-debug.md`), architecture & a11y audit (`stage-7-review.md`), zero-warning `vitest.config.mjs` (`c1369fb`) | High (root-cause debugging) / Medium (code review & refactor) |
 | 6 | **Document** | ✅ Done | `README.md`, `AGENTS.md`, `docs/spec.md`, `docs/evidence/EVIDENCE_PACK.md`, `docs/evidence/stage-logs/` | Low–Medium (structured technical documentation) |
-| 7 | **Ship** | ✅ Done | Static Next.js production export (`next.config.ts`), GitHub Pages CD workflow (`.github/workflows/deploy.yml`), live at https://techfrontiers.github.io/slipsplit/ | Low–Medium (release prep & deployment) |
+| 7 | **Ship** | ✅ Done | Static Next.js production export (`next.config.ts`), deployed live to Cloudflare Workers Static Assets at https://slipsplit.rung81shop-854.workers.dev | Low–Medium (release prep & deployment) |
 | 8 | **Automate** | ✅ Done | `.github/workflows/ci.yml`, `.github/workflows/automate.yml`, `scripts/health-report.mjs`, `automation-report.md` (`0f84b13`) | Medium (CI/CD & weekly scheduled automation) |
 
 ---
@@ -36,7 +36,7 @@
 | 2026-12-10 | 5 & 6. Test + Debug | Added satang-exact stress tests (250+ combinations), 8-person mixed bill invariant test, parser/CSV regression tests, and `stage-6-debug.md` post-mortem | **Medium–High** | Invariant verification and permanent regression coverage for 4 real defects | `lint`, `typecheck`, `test` (31/31) | `4307bdc` |
 | 2026-12-10 | 7. Review & Refactor | Migrated `vitest.config.ts` → `vitest.config.mjs` (0 warnings), updated app metadata, completed architecture & a11y audit (`stage-7-review.md`) | **Medium** | Targeted polish and boundary verification without over-engineering | `lint`, `typecheck`, `test` (31/31, 0 warnings), `build` | `c1369fb` |
 | 2026-12-10 | 8. Automate & CI | Created GitHub Actions `ci.yml`, weekly scheduled `automate.yml`, and `scripts/health-report.mjs` generating `docs/evidence/automation-report.md` | **Medium** | Reliable CI gates and recurring automated health reporting | `npm run automate:report` (31/31, 100%) | `0f84b13` |
-| 2026-12-10 | 7. Ship | Configured Next.js static export (`next.config.ts`), added GitHub Pages CD (`.github/workflows/deploy.yml`), pushed public repo, and deployed live URL | **Low–Medium** | Standard static export & GitHub Pages CD pipeline | `GITHUB_PAGES=true npm run build` (`out/index.html` verified) | *(head commit)* |
+| 2026-12-10 | 7. Ship | Configured Next.js static export (`next.config.ts`), pushed public GitHub repo, and deployed live to Cloudflare Workers Static Assets (`https://slipsplit.rung81shop-854.workers.dev`) | **Low–Medium** | Standard static export & edge deployment | Live URL verified + `npm run build` | `8a599a3` |
 
 ---
 
