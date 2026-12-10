@@ -1,7 +1,73 @@
-import type { CurrencyCode, ExpenseCategory, ExpenseRecord } from "@/lib/types";
+import type { BillInput, CurrencyCode, ExpenseCategory, ExpenseRecord } from "@/lib/types";
 
 export const EXPENSES_STORAGE_KEY = "slipsplit.expenses.v1";
 export const BUDGET_STORAGE_KEY = "slipsplit.monthlyBudgetMinor.v1";
+export const BILLS_STORAGE_KEY = "slipsplit.bills.v1";
+
+export interface SavedBill extends BillInput {
+  /** Keys of settled transfers in format `${fromParticipantId}->${toParticipantId}` */
+  settledTransferKeys?: string[];
+  updatedAtIso: string;
+}
+
+export const SAMPLE_BILLS: SavedBill[] = [
+  {
+    id: "bill-shabu",
+    title: "Kuro Shabu Siam",
+    dateIso: "2026-12-09",
+    currency: "THB",
+    participants: [
+      { id: "p-alice", name: "Alice" },
+      { id: "p-bob", name: "Bob" },
+      { id: "p-carol", name: "Carol" },
+    ],
+    items: [
+      { id: "item-1", name: "Wagyu Shabu Set", amountMinor: 60000, assignedTo: [] },
+      { id: "item-2", name: "Matcha Latte", amountMinor: 10000, assignedTo: ["p-alice"] },
+      { id: "item-3", name: "Mango Bingsu", amountMinor: 30000, assignedTo: ["p-bob", "p-carol"] },
+    ],
+    payments: [{ participantId: "p-alice", paidMinor: 117700 }],
+    tax: {
+      serviceChargePercent: 10,
+      vatPercent: 7,
+      vatCompoundedOnServiceCharge: true,
+    },
+    settledTransferKeys: [],
+    updatedAtIso: "2026-12-09T19:45:00Z",
+  },
+  {
+    id: "bill-cafe",
+    title: "Roast & Co. Coffee",
+    dateIso: "2026-12-08",
+    currency: "THB",
+    participants: [
+      { id: "p-alice", name: "Alice" },
+      { id: "p-dan", name: "Dan" },
+    ],
+    items: [
+      { id: "c-1", name: "Iced Americano", amountMinor: 9500, assignedTo: ["p-alice"] },
+      { id: "c-2", name: "Butter Croissant", amountMinor: 8500, assignedTo: [] },
+      { id: "c-3", name: "Yuzu Soda", amountMinor: 11000, assignedTo: ["p-dan"] },
+    ],
+    payments: [{ participantId: "p-dan", paidMinor: 29000 }],
+    tax: {
+      serviceChargePercent: 0,
+      vatPercent: 0,
+      vatCompoundedOnServiceCharge: false,
+    },
+    settledTransferKeys: ["p-alice->p-dan"],
+    updatedAtIso: "2026-12-08T14:20:00Z",
+  },
+];
+
+export function saveBillsToStorage(bills: SavedBill[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(BILLS_STORAGE_KEY, JSON.stringify(bills));
+  } catch {
+    // Ignore storage quota errors gracefully
+  }
+}
 
 export const EXPENSE_CATEGORIES: Array<{
   value: ExpenseCategory;
