@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Noto_Sans_Thai, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const notoThai = Noto_Sans_Thai({
+  variable: "--font-thai",
+  subsets: ["thai"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "SlipSplit — Slip OCR, Bill Splitter & Expense Tracker",
+  title: "SlipSplit — หารบิลจากสลิปและจดรายจ่ายอัตโนมัติ",
   description:
-    "Parse Thai/English payment slips and receipts with client-side OCR, split group bills with exact satang precision (SC + VAT + minimal transfers), and track personal expenses.",
+    "สแกนสลิปและใบเสร็จ หารค่าอาหารพร้อม Service Charge + VAT เป๊ะทุกสตางค์ ลดรอบโอนเงิน และบันทึกรายจ่ายส่วนตัวในที่เดียว",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="th"
+      className={`${plusJakarta.variable} ${notoThai.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full bg-[#F7F8FA] text-slate-900">
+        {children}
+      </body>
     </html>
   );
 }

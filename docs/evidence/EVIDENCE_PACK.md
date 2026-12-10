@@ -2,7 +2,7 @@
 **Challenge:** GeeksforGeeks × OpenAI — Build with Codex (1-Month Build Challenge)  
 **Workshop Date:** 2026-12-07 | **Target Submission:** 2027-01-05 | **Deadline:** 2027-01-07  
 **Repository:** https://github.com/Techfrontiers/slipsplit  
-**Live URL:** https://slipsplit.rung81shop-854.workers.dev  
+**Live URL:** https://slipsplit-x.vercel.app/  
 
 ---
 
