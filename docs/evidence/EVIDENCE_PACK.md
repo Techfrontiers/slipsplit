@@ -2,7 +2,7 @@
 **Challenge:** GeeksforGeeks × OpenAI — Build with Codex (1-Month Build Challenge)  
 **Workshop Date:** 2026-12-07 | **Target Submission:** 2027-01-05 | **Deadline:** 2027-01-07  
 **Repository:** https://github.com/Techfrontiers/slipsplit  
-**Live URL:** https://slipsplit-x.vercel.app/  
+**Live URL:** https://slipsplit.rung81shop-854.workers.dev/  
 
 ---
 
@@ -37,6 +37,7 @@
 | 2026-12-10 | 7. Review & Refactor | Migrated `vitest.config.ts` → `vitest.config.mjs` (0 warnings), updated app metadata, completed architecture & a11y audit (`stage-7-review.md`) | **Medium** | Targeted polish and boundary verification without over-engineering | `lint`, `typecheck`, `test` (31/31, 0 warnings), `build` | `c1369fb` |
 | 2026-12-10 | 8. Automate & CI | Created GitHub Actions `ci.yml`, weekly scheduled `automate.yml`, and `scripts/health-report.mjs` generating `docs/evidence/automation-report.md` | **Medium** | Reliable CI gates and recurring automated health reporting | `npm run automate:report` (31/31, 100%) | `0f84b13` |
 | 2026-12-10 | 7. Ship | Configured Next.js static export (`next.config.ts`), pushed public GitHub repo, and deployed live to Cloudflare Workers Static Assets (`https://slipsplit.rung81shop-854.workers.dev`) | **Low–Medium** | Standard static export & edge deployment | Live URL verified + `npm run build` | `8a599a3` |
+| 2026-12-10 | 7. Review & Ship (UI Polish) | Redesigned dark UI into clean light-mode FinTech UI, localized to worldwide English, and redeployed live to Cloudflare Workers | **Medium** | Real-world usability polish & worldwide judge readability | `lint`, `typecheck`, `test` (31/31), `build`, live check | `2da930d` |
 
 ---
 
