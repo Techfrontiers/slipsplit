@@ -15,15 +15,15 @@ const notoThai = Noto_Sans_Thai({
 });
 
 export const metadata: Metadata = {
-  title: "SlipSplit — หารบิลจากสลิปและจดรายจ่ายอัตโนมัติ",
+  title: "SlipSplit — Receipt Scanner, Bill Splitter & Expense Tracker",
   description:
-    "สแกนสลิปและใบเสร็จ หารค่าอาหารพร้อม Service Charge + VAT เป๊ะทุกสตางค์ ลดรอบโอนเงิน และบันทึกรายจ่ายส่วนตัวในที่เดียว",
+    "Scan receipts and payment slips, split group bills with exact tax and service charge precision, minimize transfers, and track personal expenses.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="th"
+      lang="en"
       className={`${plusJakarta.variable} ${notoThai.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#F7F8FA] text-slate-900">

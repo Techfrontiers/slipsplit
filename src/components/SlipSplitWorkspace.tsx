@@ -60,13 +60,13 @@ const AVATAR_STYLES = [
 ];
 
 const CATEGORY_BADGES: Record<ExpenseCategory, { label: string; color: string }> = {
-  food: { label: "อาหารและเครื่องดื่ม", color: "bg-orange-50 text-orange-700 border-orange-200" },
-  transport: { label: "เดินทาง", color: "bg-sky-50 text-sky-700 border-sky-200" },
-  shopping: { label: "ช้อปปิ้ง", color: "bg-pink-50 text-pink-700 border-pink-200" },
-  utilities: { label: "ค่าใช้จ่าย/บิล", color: "bg-indigo-50 text-indigo-700 border-indigo-200" },
-  entertainment: { label: "บันเทิง", color: "bg-purple-50 text-purple-700 border-purple-200" },
-  health: { label: "สุขภาพ", color: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-  other: { label: "อื่น ๆ", color: "bg-slate-100 text-slate-700 border-slate-200" },
+  food: { label: "Food & Drinks", color: "bg-orange-50 text-orange-700 border-orange-200" },
+  transport: { label: "Transport", color: "bg-sky-50 text-sky-700 border-sky-200" },
+  shopping: { label: "Shopping", color: "bg-pink-50 text-pink-700 border-pink-200" },
+  utilities: { label: "Bills & Utilities", color: "bg-indigo-50 text-indigo-700 border-indigo-200" },
+  entertainment: { label: "Entertainment", color: "bg-purple-50 text-purple-700 border-purple-200" },
+  health: { label: "Health", color: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  other: { label: "Other", color: "bg-slate-100 text-slate-700 border-slate-200" },
 };
 
 const INITIAL_BILL: BillInput = {
@@ -75,9 +75,9 @@ const INITIAL_BILL: BillInput = {
   dateIso: "2026-12-09",
   currency: "THB",
   participants: [
-    { id: "p-alice", name: "มิ้นท์" },
-    { id: "p-bob", name: "บีม" },
-    { id: "p-carol", name: "แพรว" },
+    { id: "p-alice", name: "Alice" },
+    { id: "p-bob", name: "Bob" },
+    { id: "p-carol", name: "Carol" },
   ],
   items: [
     { id: "item-1", name: "Wagyu Shabu Set", amountMinor: 60000, assignedTo: [] },
@@ -300,14 +300,14 @@ export default function SlipSplitWorkspace() {
         vatCompoundedOnServiceCharge: true,
       },
     }));
-    showToast(`โหลดบิล "${parsed.merchant}" เรียบร้อย`);
+    showToast(`Loaded "${parsed.merchant}" into bill splitter`);
   }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     setOcrError(null);
-    setOcrStatus("กำลังอ่านข้อความจากรูปสลิป...");
+    setOcrStatus("Scanning receipt image...");
     setOcrProgress(8);
     try {
       const text = await extractTextFromImage(file, {
@@ -324,7 +324,7 @@ export default function SlipSplitWorkspace() {
       setShowPasteDrawer(true);
     } catch (err) {
       setOcrError(
-        err instanceof Error ? err.message : "ไม่สามารถสแกนรูปภาพได้",
+        err instanceof Error ? err.message : "Unable to scan receipt image.",
       );
       setOcrStatus(null);
       setOcrProgress(0);
@@ -343,11 +343,11 @@ export default function SlipSplitWorkspace() {
       amountMinor: parsedSlip.totalMinor,
       currency: bill.currency,
       source: "slip_ocr",
-      notes: "นำเข้าจากสลิป",
+      notes: "Imported from receipt",
     };
     setExpenses((prev) => [record, ...prev]);
     showToast(
-      `บันทึกรายจ่าย ${formatMinorAmount(record.amountMinor, record.currency)} แล้ว`,
+      `Saved ${formatMinorAmount(record.amountMinor, record.currency)} to Expenses`,
     );
   }
 
@@ -441,27 +441,27 @@ export default function SlipSplitWorkspace() {
     try {
       await navigator.clipboard.writeText(chatSummary);
       setCopiedSummary(true);
-      showToast("คัดลอกสรุปยอดแล้ว พร้อมวางส่งในแชต");
+      showToast("Summary copied — ready to paste in chat");
       setTimeout(() => setCopiedSummary(false), 2000);
     } catch {
-      showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาก๊อปจากกล่องตัวอย่าง");
+      showToast("Clipboard unavailable — copy from the preview box below.");
     }
   }
 
   function saveShareToExpenses(participantName: string, amountMinor: number) {
     const record: ExpenseRecord = {
       id: makeId("exp"),
-      merchant: bill.title || "หารบิล",
+      merchant: bill.title || "Split Bill",
       dateIso: bill.dateIso,
       category: "food",
       amountMinor,
       currency: bill.currency,
       source: "split_bill",
-      notes: `ส่วนของ ${participantName}`,
+      notes: `${participantName}'s share`,
     };
     setExpenses((prev) => [record, ...prev]);
     showToast(
-      `บันทึกส่วนของ ${participantName} (${formatMinorAmount(amountMinor, bill.currency)}) แล้ว`,
+      `Saved ${participantName}'s share (${formatMinorAmount(amountMinor, bill.currency)})`,
     );
   }
 
@@ -483,7 +483,7 @@ export default function SlipSplitWorkspace() {
     setExpenses((prev) => [record, ...prev]);
     setManualMerchant("");
     setManualAmount("");
-    showToast(`เพิ่มรายจ่าย "${merchant}" แล้ว`);
+    showToast(`Added "${merchant}" to Expenses`);
   }
 
   const fmt = (minor: number) => formatMinorAmount(minor, bill.currency);
@@ -511,7 +511,7 @@ export default function SlipSplitWorkspace() {
                 SlipSplit
               </h1>
               <p className="text-[11px] text-slate-500">
-                หารบิลจากสลิปและบันทึกรายจ่าย
+                Receipt Scanner &amp; Group Bill Splitter
               </p>
             </div>
           </div>
@@ -531,7 +531,7 @@ export default function SlipSplitWorkspace() {
                 }`}
               >
                 <Wallet className="h-4 w-4 text-teal-700" />
-                หารบิล
+                Split Bill
               </button>
               <button
                 type="button"
@@ -543,7 +543,7 @@ export default function SlipSplitWorkspace() {
                 }`}
               >
                 <PieChart className="h-4 w-4 text-teal-700" />
-                รายจ่ายของฉัน
+                Expenses
                 <span className="rounded-full bg-teal-50 px-1.5 py-0.5 text-[11px] font-semibold text-teal-700">
                   {expenses.length}
                 </span>
@@ -584,13 +584,13 @@ export default function SlipSplitWorkspace() {
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         {activeTab === "splitter" ? (
           <div className="space-y-5">
-            {/* Compact Action Bar: Scan Slip / Paste Text / Quick Examples */}
+            {/* Compact Action Bar: Scan Receipt / Paste Text / Quick Samples */}
             <section className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-teal-800">
                     <Camera className="h-4 w-4" />
-                    สแกนรูปสลิป / ใบเสร็จ
+                    Scan Receipt / Slip
                     <input
                       type="file"
                       accept="image/*"
@@ -605,7 +605,7 @@ export default function SlipSplitWorkspace() {
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                   >
                     <ClipboardPaste className="h-4 w-4 text-slate-500" />
-                    วางข้อความสลิป
+                    Paste Slip Text
                     {showPasteDrawer ? (
                       <ChevronUp className="h-3.5 w-3.5 text-slate-400" />
                     ) : (
@@ -614,9 +614,9 @@ export default function SlipSplitWorkspace() {
                   </button>
                 </div>
 
-                {/* Quick Example Receipts */}
+                {/* Quick Sample Receipts */}
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs text-slate-400">ลองโหลดตัวอย่าง:</span>
+                  <span className="text-xs text-slate-400">Try sample:</span>
                   {SAMPLE_SLIPS.map((sample) => (
                     <button
                       key={sample.id}
@@ -628,10 +628,10 @@ export default function SlipSplitWorkspace() {
                       className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
                     >
                       {sample.id === "thai-shabu-receipt"
-                        ? "บิลชาบู (SC+VAT)"
+                        ? "Shabu (SC+VAT)"
                         : sample.id === "thai-bank-slip"
-                          ? "สลิปพร้อมเพย์"
-                          : "ใบเสร็จคาเฟ่"}
+                          ? "Bank Transfer Slip"
+                          : "Cafe Receipt"}
                     </button>
                   ))}
                 </div>
@@ -659,7 +659,7 @@ export default function SlipSplitWorkspace() {
                 </p>
               )}
 
-              {/* Collapsible Paste Drawer (cleanly hidden until needed) */}
+              {/* Collapsible Paste Drawer */}
               {showPasteDrawer && (
                 <div className="mt-4 border-t border-slate-100 pt-4">
                   <div className="flex items-center justify-between">
@@ -667,13 +667,13 @@ export default function SlipSplitWorkspace() {
                       htmlFor="raw-slip-input"
                       className="text-xs font-semibold text-slate-700"
                     >
-                      ข้อความจากสลิป / ใบเสร็จ (แก้ไขได้)
+                      Receipt or Payment Slip Text (Editable)
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowPasteDrawer(false)}
                       className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-                      aria-label="ปิดกล่องวางข้อความ"
+                      aria-label="Close paste drawer"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -684,7 +684,7 @@ export default function SlipSplitWorkspace() {
                     rows={4}
                     value={rawSlipText}
                     onChange={(e) => setRawSlipText(e.target.value)}
-                    placeholder="วางข้อความใบเสร็จหรือสลิปโอนเงินที่นี่..."
+                    placeholder="Paste receipt or bank slip text here..."
                     className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800 focus:border-teal-600 focus:bg-white focus:outline-none"
                   />
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -694,7 +694,7 @@ export default function SlipSplitWorkspace() {
                       </span>
                       {parsedSlip.dateIso && <span>• {parsedSlip.dateIso}</span>}
                       <span>
-                        • ยอดรวม{" "}
+                        • Total{" "}
                         <strong className="tabular-nums text-teal-700">
                           {parsedSlip.totalMinor !== null
                             ? fmt(parsedSlip.totalMinor)
@@ -708,7 +708,7 @@ export default function SlipSplitWorkspace() {
                         onClick={() => applyTextToBill(rawSlipText)}
                         className="rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
                       >
-                        นำไปหารบิล
+                        Load into Splitter
                       </button>
                       <button
                         type="button"
@@ -716,7 +716,7 @@ export default function SlipSplitWorkspace() {
                         onClick={saveParsedSlipToExpenses}
                         className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
                       >
-                        บันทึกเป็นรายจ่ายเลย
+                        Save as Expense
                       </button>
                     </div>
                   </div>
@@ -738,7 +738,7 @@ export default function SlipSplitWorkspace() {
                       onChange={(e) =>
                         setBill((prev) => ({ ...prev, title: e.target.value }))
                       }
-                      placeholder="ชื่อมื้ออาหารหรือร้านค้า"
+                      placeholder="Restaurant or event name"
                       className="min-w-[200px] flex-1 rounded-xl border border-transparent bg-slate-50 px-3.5 py-2 text-base font-bold text-slate-900 transition hover:border-slate-200 focus:border-teal-600 focus:bg-white focus:outline-none"
                     />
                     <input
@@ -756,7 +756,7 @@ export default function SlipSplitWorkspace() {
                   <div className="mt-5">
                     <div className="flex items-center justify-between">
                       <h2 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                        คนร่วมหาร ({bill.participants.length} คน)
+                        People ({bill.participants.length})
                       </h2>
                     </div>
 
@@ -777,7 +777,7 @@ export default function SlipSplitWorkspace() {
                             {p.name}
                             <button
                               type="button"
-                              aria-label={`ลบ ${p.name}`}
+                              aria-label={`Remove ${p.name}`}
                               onClick={() => handleRemoveParticipant(p.id)}
                               className="ml-0.5 rounded-full p-0.5 text-slate-400 hover:bg-slate-100 hover:text-rose-600"
                             >
@@ -795,14 +795,14 @@ export default function SlipSplitWorkspace() {
                           type="text"
                           value={newParticipantName}
                           onChange={(e) => setNewParticipantName(e.target.value)}
-                          placeholder="+ เพิ่มชื่อเพื่อน"
+                          placeholder="+ Add person"
                           className="w-32 rounded-full border border-dashed border-slate-300 bg-slate-50 px-3 py-1 text-sm text-slate-800 placeholder:text-slate-400 focus:w-40 focus:border-teal-600 focus:bg-white focus:outline-none"
                         />
                         {newParticipantName.trim() && (
                           <button
                             type="submit"
                             className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-teal-700 text-white hover:bg-teal-800"
-                            aria-label="เพิ่มเพื่อน"
+                            aria-label="Add person"
                           >
                             <UserPlus className="h-3.5 w-3.5" />
                           </button>
@@ -811,11 +811,11 @@ export default function SlipSplitWorkspace() {
                     </div>
                   </div>
 
-                  {/* Who Paid Upfront (Simple 1-click default + Multi-payer toggle) */}
+                  {/* Who Paid Upfront */}
                   <div className="mt-5 border-t border-slate-100 pt-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                        ใครออกเงินจ่ายไปก่อน?
+                        Who paid upfront?
                       </span>
                       <button
                         type="button"
@@ -823,8 +823,8 @@ export default function SlipSplitWorkspace() {
                         className="text-xs font-medium text-teal-700 hover:underline"
                       >
                         {showMultiPayer
-                          ? "กลับไปเลือกคนจ่ายคนเดียว"
-                          : "มีหลายคนช่วยกันจ่าย?"}
+                          ? "Back to single payer"
+                          : "Split across multiple payers?"}
                       </button>
                     </div>
 
@@ -843,7 +843,7 @@ export default function SlipSplitWorkspace() {
                                   : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                               }`}
                             >
-                              {p.name} จ่ายเต็มบิล
+                              {p.name} paid full bill
                             </button>
                           );
                         })}
@@ -867,7 +867,7 @@ export default function SlipSplitWorkspace() {
                                 type="number"
                                 step="0.01"
                                 min="0"
-                                aria-label={`ยอดที่ ${p.name} จ่ายก่อน`}
+                                aria-label={`Amount paid by ${p.name}`}
                                 defaultValue={(paid / 100).toFixed(2)}
                                 key={`${p.id}-${paid}`}
                                 onBlur={(e) =>
@@ -887,10 +887,10 @@ export default function SlipSplitWorkspace() {
                 <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-sm font-bold text-slate-900">
-                      รายการอาหาร / สินค้า
+                      Bill Items
                     </h2>
                     <span className="text-xs text-slate-400">
-                      แตะชื่อเพื่อนเพื่อหารเฉพาะคนสั่ง (ไม่เลือก = หารทุกคน)
+                      Tap names to assign (none selected = shared equally)
                     </span>
                   </div>
 
@@ -907,7 +907,7 @@ export default function SlipSplitWorkspace() {
                             </span>
                             <button
                               type="button"
-                              aria-label={`ลบ ${item.name}`}
+                              aria-label={`Remove ${item.name}`}
                               onClick={() => handleRemoveItem(item.id)}
                               className="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
                             >
@@ -941,8 +941,8 @@ export default function SlipSplitWorkspace() {
                           })}
                           <span className="ml-1 text-[11px] text-slate-400">
                             {item.assignedTo.length === 0
-                              ? "• หารทุกคน"
-                              : `• หาร ${item.assignedTo.length} คน`}
+                              ? "• Shared by all"
+                              : `• Split by ${item.assignedTo.length}`}
                           </span>
                         </div>
                       </div>
@@ -958,7 +958,7 @@ export default function SlipSplitWorkspace() {
                       type="text"
                       value={newItemName}
                       onChange={(e) => setNewItemName(e.target.value)}
-                      placeholder="เพิ่มรายการ (เช่น ผัดไทย, น้ำเปล่า)"
+                      placeholder="Add item (e.g., Pad Thai, Iced Coffee)"
                       className="min-w-[160px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none"
                     />
                     <input
@@ -967,14 +967,14 @@ export default function SlipSplitWorkspace() {
                       min="0"
                       value={newItemPrice}
                       onChange={(e) => setNewItemPrice(e.target.value)}
-                      placeholder="ราคา"
+                      placeholder="Price"
                       className="tabular-nums w-28 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-right text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none"
                     />
                     <button
                       type="submit"
                       className="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
                     >
-                      <Plus className="h-3.5 w-3.5" /> เพิ่ม
+                      <Plus className="h-3.5 w-3.5" /> Add
                     </button>
                   </form>
 
@@ -1035,7 +1035,7 @@ export default function SlipSplitWorkspace() {
                         }
                         className="h-4 w-4 rounded accent-teal-700"
                       />
-                      คิด VAT ทบ Service Charge (17.7%)
+                      Compound VAT on Service Charge
                     </label>
                   </div>
                 </section>
@@ -1047,21 +1047,21 @@ export default function SlipSplitWorkspace() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
-                        ยอดรวมสุทธิ
+                        Grand Total
                       </p>
                       <p className="tabular-nums mt-0.5 text-3xl font-bold tracking-tight text-slate-900">
                         {fmt(splitSummary.grandTotalMinor)}
                       </p>
                     </div>
                     <span className="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800">
-                      {bill.items.length} รายการ
+                      {bill.items.length} item{bill.items.length === 1 ? "" : "s"}
                     </span>
                   </div>
 
                   {/* Subtotal / SC / VAT Receipt Breakdown */}
                   <dl className="mt-4 space-y-1.5 border-y border-dashed border-slate-200 py-3 text-xs text-slate-600">
                     <div className="flex justify-between">
-                      <dt>ค่าอาหารรวม (Subtotal)</dt>
+                      <dt>Subtotal</dt>
                       <dd className="tabular-nums font-medium text-slate-800">
                         {fmt(splitSummary.subtotalMinor)}
                       </dd>
@@ -1084,14 +1084,14 @@ export default function SlipSplitWorkspace() {
                     )}
                   </dl>
 
-                  {/* Settlement Transfers (Top Priority!) */}
+                  {/* Settlement Transfers */}
                   <div className="mt-4">
                     <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                      สรุปการโอนเงิน ({splitSummary.transfers.length} รายการ)
+                      Settlement Transfers ({splitSummary.transfers.length})
                     </h3>
                     {splitSummary.transfers.length === 0 ? (
                       <div className="mt-2 rounded-xl bg-teal-50 px-3.5 py-2.5 text-xs font-medium text-teal-800">
-                        เคลียร์ยอดครบแล้ว ไม่มีรายการที่ต้องโอนเพิ่ม
+                        All settled! No transfers needed.
                       </div>
                     ) : (
                       <ul className="mt-2 space-y-2">
@@ -1137,7 +1137,7 @@ export default function SlipSplitWorkspace() {
                   {/* Per Person Breakdown */}
                   <div className="mt-5">
                     <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                      ยอดของแต่ละคน
+                      Per Person
                     </h3>
                     <div className="mt-2 space-y-2">
                       {splitSummary.shares.map((share, idx) => (
@@ -1158,9 +1158,9 @@ export default function SlipSplitWorkspace() {
                                 {share.name}
                               </p>
                               <p className="tabular-nums text-[11px] text-slate-500">
-                                ค่าอาหาร {fmt(share.subtotalMinor)}
+                                Items {fmt(share.subtotalMinor)}
                                 {share.serviceChargeMinor + share.vatMinor > 0
-                                  ? ` + ภาษี ${fmt(share.serviceChargeMinor + share.vatMinor)}`
+                                  ? ` + Tax ${fmt(share.serviceChargeMinor + share.vatMinor)}`
                                   : ""}
                               </p>
                             </div>
@@ -1179,7 +1179,7 @@ export default function SlipSplitWorkspace() {
                               }
                               className="text-[11px] font-semibold text-teal-700 hover:underline"
                             >
-                              + จดเป็นรายจ่ายฉัน
+                              + Log my expense
                             </button>
                           </div>
                         </div>
@@ -1195,18 +1195,18 @@ export default function SlipSplitWorkspace() {
                   >
                     {copiedSummary ? (
                       <>
-                        <Check className="h-4 w-4" /> คัดลอกสรุปแล้ว!
+                        <Check className="h-4 w-4" /> Summary Copied!
                       </>
                     ) : (
                       <>
-                        <Copy className="h-4 w-4" /> คัดลอกสรุปส่ง LINE / แชต
+                        <Copy className="h-4 w-4" /> Copy Summary for Chat
                       </>
                     )}
                   </button>
 
                   <details className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
                     <summary className="cursor-pointer font-medium text-slate-600">
-                      ดูตัวอย่างข้อความที่จะส่ง
+                      Preview chat message
                     </summary>
                     <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700">
                       {chatSummary}
@@ -1223,23 +1223,23 @@ export default function SlipSplitWorkspace() {
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
                 <p className="text-xs font-semibold text-slate-500">
-                  รายจ่ายสะสมทั้งหมด
+                  Total Spent
                 </p>
                 <p className="tabular-nums mt-1.5 text-2xl font-bold text-slate-900">
                   {fmt(budgetStatus.spentMinor)}
                 </p>
                 <p className="mt-1 text-xs text-slate-400">
-                  จากทั้งหมด {expenses.length} รายการ
+                  Across {expenses.length} expense{expenses.length === 1 ? "" : "s"}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold text-slate-500">
-                    งบประมาณรายเดือน
+                    Monthly Budget
                   </p>
                   <label className="flex items-center gap-1 text-xs text-slate-400">
-                    ตั้งงบ:
+                    Limit:
                     <input
                       type="number"
                       step="100"
@@ -1264,8 +1264,8 @@ export default function SlipSplitWorkspace() {
                   }`}
                 >
                   {budgetStatus.remainingMinor >= 0
-                    ? `เหลือ ${fmt(budgetStatus.remainingMinor)}`
-                    : `เกินงบ ${fmt(-budgetStatus.remainingMinor)}`}
+                    ? `${fmt(budgetStatus.remainingMinor)} left`
+                    : `${fmt(-budgetStatus.remainingMinor)} over`}
                 </p>
                 <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
@@ -1285,12 +1285,12 @@ export default function SlipSplitWorkspace() {
 
               <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
                 <p className="text-xs font-semibold text-slate-500">
-                  หมวดที่ใช้จ่ายมากที่สุด
+                  Top Category
                 </p>
                 <p className="mt-1.5 text-xl font-bold text-slate-900">
                   {categoryTotals[0]
                     ? CATEGORY_BADGES[categoryTotals[0].category].label
-                    : "ยังไม่มีข้อมูล"}
+                    : "No data yet"}
                 </p>
                 <p className="tabular-nums mt-1 text-xs text-slate-500">
                   {categoryTotals[0]
@@ -1305,7 +1305,7 @@ export default function SlipSplitWorkspace() {
               <div className="space-y-5 lg:col-span-5">
                 <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
                   <h2 className="text-sm font-bold text-slate-900">
-                    บันทึกรายจ่ายใหม่
+                    Add Expense
                   </h2>
                   <form
                     onSubmit={handleAddManualExpense}
@@ -1315,7 +1315,7 @@ export default function SlipSplitWorkspace() {
                       type="text"
                       value={manualMerchant}
                       onChange={(e) => setManualMerchant(e.target.value)}
-                      placeholder="ชื่อร้านหรือรายการ (เช่น กาแฟ, BTS)"
+                      placeholder="Merchant or description (e.g., Coffee, Train)"
                       className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
                     />
                     <div className="grid grid-cols-2 gap-2">
@@ -1325,7 +1325,7 @@ export default function SlipSplitWorkspace() {
                         min="0"
                         value={manualAmount}
                         onChange={(e) => setManualAmount(e.target.value)}
-                        placeholder="จำนวนเงิน"
+                        placeholder="Amount"
                         className="tabular-nums rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
                       />
                       <select
@@ -1353,7 +1353,7 @@ export default function SlipSplitWorkspace() {
                         type="submit"
                         className="inline-flex items-center gap-1 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
                       >
-                        <Plus className="h-4 w-4" /> บันทึก
+                        <Plus className="h-4 w-4" /> Save
                       </button>
                     </div>
                   </form>
@@ -1361,12 +1361,12 @@ export default function SlipSplitWorkspace() {
 
                 <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
                   <h2 className="text-sm font-bold text-slate-900">
-                    สัดส่วนตามหมวดหมู่
+                    Spending by Category
                   </h2>
                   <div className="mt-4 space-y-3">
                     {categoryTotals.length === 0 ? (
                       <p className="text-xs text-slate-400">
-                        ยังไม่มีรายการรายจ่าย
+                        No expenses recorded yet.
                       </p>
                     ) : (
                       categoryTotals.map((cat) => (
@@ -1397,7 +1397,7 @@ export default function SlipSplitWorkspace() {
                 <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-sm font-bold text-slate-900">
-                      ประวัติรายจ่ายล่าสุด
+                      Recent Expenses
                     </h2>
                     <div className="flex gap-2">
                       <button
@@ -1411,7 +1411,7 @@ export default function SlipSplitWorkspace() {
                         }
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                       >
-                        <Download className="h-3.5 w-3.5" /> CSV
+                        <Download className="h-3.5 w-3.5" /> Export CSV
                       </button>
                       <button
                         type="button"
@@ -1424,7 +1424,7 @@ export default function SlipSplitWorkspace() {
                         }
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                       >
-                        <Download className="h-3.5 w-3.5" /> JSON
+                        <Download className="h-3.5 w-3.5" /> Export JSON
                       </button>
                     </div>
                   </div>
@@ -1440,7 +1440,7 @@ export default function SlipSplitWorkspace() {
                           : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                       }`}
                     >
-                      ทั้งหมด ({expenses.length})
+                      All ({expenses.length})
                     </button>
                     {EXPENSE_CATEGORIES.map((c) => (
                       <button
@@ -1461,7 +1461,7 @@ export default function SlipSplitWorkspace() {
                   <div className="mt-4 divide-y divide-slate-100">
                     {filteredExpenses.length === 0 ? (
                       <p className="py-10 text-center text-sm text-slate-400">
-                        ยังไม่มีรายจ่ายในหมวดนี้
+                        No expenses in this category yet.
                       </p>
                     ) : (
                       filteredExpenses.map((exp) => {
@@ -1496,7 +1496,7 @@ export default function SlipSplitWorkspace() {
                               </span>
                               <button
                                 type="button"
-                                aria-label={`ลบ ${exp.merchant}`}
+                                aria-label={`Delete ${exp.merchant}`}
                                 onClick={() =>
                                   setExpenses((prev) =>
                                     prev.filter((item) => item.id !== exp.id),

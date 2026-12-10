@@ -29,7 +29,7 @@ export const SAMPLE_EXPENSES: ExpenseRecord[] = [
   },
   {
     id: "exp-demo-2",
-    merchant: "ร้านกาแฟอาราบิก้า สุขุมวิท",
+    merchant: "Arabica Coffee Roasters",
     dateIso: "2026-12-09",
     category: "food",
     amountMinor: 24550,
