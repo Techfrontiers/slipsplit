@@ -6,18 +6,18 @@
 
 ---
 
-## 1. Eight-Stage Lifecycle Coverage Matrix
+## 1. Eight-Stage Lifecycle Coverage Matrix (Official Challenge Stages)
 
 | # | Lifecycle Stage | Status | Key Artifacts / Commits | Model & Reasoning Effort |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | **Understand** | ✅ Done | `docs/spec.md` (problem analysis, Thai/EN slip edge cases, tax/rounding rules) | High (problem framing & edge-case discovery) |
-| 2 | **Plan / Design** | ✅ Done | `docs/spec.md`, `AGENTS.md`, `src/lib/types.ts` | High (architecture, integer-satang schema) |
-| 3 | **Setup / Scaffold** | ✅ Done | Next.js + TS + Tailwind + Vitest config + initial CI/evidence structure | Low (standard scaffolding) |
-| 4 | **Build / Implement** | ✅ Done | `src/lib/splitter/engine.ts` (`719207e`), `src/lib/parser/` (`ed80fda`), `src/lib/storage/` (`df53088`), `SlipSplitWorkspace.tsx` (`f337ce1`) | Low (UI) / Medium (state) / High (algorithms) |
-| 5 | **Test** | ✅ Done | 31 Vitest unit, invariant stress & regression tests across 5 suites (`4307bdc`) | Medium (edge-case & invariant test generation) |
-| 6 | **Debug & Fix** | ✅ Done | 4 real bugs root-caused & fixed with regression tests (`docs/evidence/stage-logs/stage-6-debug.md`, `4307bdc`) | High (root-cause regex & React 19 state analysis) |
-| 7 | **Review & Refactor** | ✅ Done | Zero-warning `vitest.config.mjs`, production metadata, architecture audit (`docs/evidence/stage-logs/stage-7-review.md`, `c1369fb`) | Medium (structured review & refactor) |
-| 8 | **Deploy & Automate** | 🔄 Ready to Push | `.github/workflows/ci.yml`, `.github/workflows/automate.yml`, `scripts/health-report.mjs`, `automation-report.md` (`0f84b13`) — *pending GitHub push & Vercel Live URL* | Medium (CI/CD & scheduled automation) |
+| 1 | **Understand** | ✅ Done | `docs/spec.md` (`932b81f`) — problem framing, Thai/EN slip & tax/rounding edge cases | High (problem discovery & edge-case analysis) |
+| 2 | **Plan** | ✅ Done | `docs/spec.md`, `AGENTS.md`, `src/lib/types.ts` (`932b81f`), scaffold (`211d1cf`) | High (architecture & integer-satang schema) / Low (scaffold) |
+| 3 | **Build** | ✅ Done | `src/lib/splitter/engine.ts` (`719207e`), `src/lib/parser/` (`ed80fda`), `src/lib/storage/` (`df53088`), `SlipSplitWorkspace.tsx` (`f337ce1`) | High (algorithms/parser) / Medium (state/storage) / Low (UI) |
+| 4 | **Test** | ✅ Done | 31 Vitest unit, invariant stress & regression tests across 5 suites (`719207e`, `ed80fda`, `df53088`, `4307bdc`) | Medium (edge-case & invariant test generation) |
+| 5 | **Review** | ✅ Done | 4 real defects debugged & fixed (`stage-6-debug.md`), architecture & a11y audit (`stage-7-review.md`), zero-warning `vitest.config.mjs` (`c1369fb`) | High (root-cause debugging) / Medium (code review & refactor) |
+| 6 | **Document** | ✅ Done | `README.md`, `AGENTS.md`, `docs/spec.md`, `docs/evidence/EVIDENCE_PACK.md`, `docs/evidence/stage-logs/` | Low–Medium (structured technical documentation) |
+| 7 | **Ship** | 🔄 Ready to Deploy | Production Next.js build verified (`npm run build`), metadata polished (`c1369fb`) — *pending GitHub push & Vercel Live URL* | Low–Medium (release prep & deployment) |
+| 8 | **Automate** | ✅ Done | `.github/workflows/ci.yml`, `.github/workflows/automate.yml`, `scripts/health-report.mjs`, `automation-report.md` (`0f84b13`) | Medium (CI/CD & weekly scheduled automation) |
 
 ---
 
