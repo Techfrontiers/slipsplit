@@ -2,6 +2,10 @@
 
 > Built for the **GeeksforGeeks × OpenAI — Build with Codex** 1-Month Build Challenge, spanning all 8 lifecycle stages from *Understand* to *Automate*.
 
+- **Live App URL:** https://techfrontiers.github.io/slipsplit/
+- **Public GitHub Repo:** https://github.com/Techfrontiers/slipsplit
+- **Codex Evidence Pack:** [`docs/evidence/EVIDENCE_PACK.md`](https://github.com/Techfrontiers/slipsplit/blob/main/docs/evidence/EVIDENCE_PACK.md)
+
 ## Why SlipSplit?
 Splitting group restaurant bills (with mixed shared/individual dishes, 10% Service Charge, 7% VAT, and multiple payers) and logging daily bank transfer slips into an expense tracker is tedious and error-prone. **SlipSplit** turns receipt/slip text or images into exact satang-accurate splits, minimum-transfer settlements, and exportable personal expense logs — 100% client-side with zero login friction.
 
