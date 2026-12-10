@@ -20,7 +20,9 @@ export const metadata: Metadata = {
     "Scan receipts and payment slips, split group bills with exact tax and service charge precision, minimize transfers, and track personal expenses.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
